@@ -54,18 +54,18 @@ export const ATTENDANCE_RECORDS: AttendanceRecord[] = [
     id: 'att-1',
     classId: 'class-1',
     date: '2024-07-22',
-    records: CLASSES.find(c => c.id === 'class-1')!.studentIds.map(studentId => ({
+    records: CLASSES.find(c => c.id === 'class-1')!.studentIds.map((studentId, i) => ({
       studentId,
-      status: Math.random() > 0.1 ? 'present' : (Math.random() > 0.5 ? 'sick' : 'absent'),
+      status: i === 1 ? 'sick' : i === 3 ? 'excused' : i === 5 ? 'absent' : 'present',
     })),
   },
   {
     id: 'att-2',
     classId: 'class-1',
     date: '2024-07-23',
-    records: CLASSES.find(c => c.id === 'class-1')!.studentIds.map(studentId => ({
+    records: CLASSES.find(c => c.id === 'class-1')!.studentIds.map((studentId, i) => ({
       studentId,
-      status: Math.random() > 0.05 ? 'present' : 'absent',
+      status: (i > 0 && i % 4 === 0) ? 'absent' : 'present',
     })),
   },
 ];
