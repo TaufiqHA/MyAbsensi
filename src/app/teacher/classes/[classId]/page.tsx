@@ -22,8 +22,7 @@ import { CLASSES, ATTENDANCE_RECORDS, MASTER_STUDENTS } from "@/lib/data"
 import Link from "next/link"
 import { notFound } from 'next/navigation'
 
-export default function ClassDetailPage({ params }: { params: { classId: string } }) {
-  const classId = params.classId;
+export default function ClassDetailPage({ params: { classId } }: { params: { classId: string } }) {
   const classInfo = CLASSES.find(c => c.id === classId);
 
   if (!classInfo) {

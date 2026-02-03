@@ -32,10 +32,9 @@ type StudentAttendance = {
   status: AttendanceStatus;
 };
 
-export default function TakeAttendancePage({ params }: { params: { classId: string } }) {
+export default function TakeAttendancePage({ params: { classId } }: { params: { classId: string } }) {
   const router = useRouter();
   const { toast } = useToast();
-  const { classId } = params;
   const classInfo = CLASSES.find(c => c.id === classId);
 
   if (!classInfo) {
