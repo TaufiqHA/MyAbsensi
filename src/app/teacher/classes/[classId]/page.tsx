@@ -89,7 +89,11 @@ export default function ClassDetailPage() {
                       <TableCell className="text-center">{getAttendanceStatusCount(session.records, 'excused')}</TableCell>
                       <TableCell className="text-center">{getAttendanceStatusCount(session.records, 'absent')}</TableCell>
                       <TableCell className="text-right">
-                        <Button variant="outline" size="sm">Lihat Detail</Button>
+                        <Button asChild variant="outline" size="sm">
+                          <Link href={`/teacher/classes/${classId}/attendance/${session.id}`}>
+                            Lihat Detail
+                          </Link>
+                        </Button>
                       </TableCell>
                     </TableRow>
                   ))}
