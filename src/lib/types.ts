@@ -6,7 +6,7 @@ export type Student = {
 
 export type Teacher = {
   id: string;
-  name: a string;
+  name: string;
   avatarUrl: string;
 };
 
