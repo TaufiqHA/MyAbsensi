@@ -20,9 +20,11 @@ import { Button } from "@/components/ui/button"
 import { PlusCircle } from "lucide-react"
 import { CLASSES, ATTENDANCE_RECORDS, MASTER_STUDENTS } from "@/lib/data"
 import Link from "next/link"
-import { notFound } from 'next/navigation'
+import { notFound, useParams } from 'next/navigation'
 
-export default function ClassDetailPage({ params: { classId } }: { params: { classId: string } }) {
+export default function ClassDetailPage() {
+  const params = useParams();
+  const classId = params.classId as string;
   const classInfo = CLASSES.find(c => c.id === classId);
 
   if (!classInfo) {

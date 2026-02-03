@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { notFound, useRouter } from 'next/navigation';
+import { notFound, useRouter, useParams } from 'next/navigation';
 import {
   Card,
   CardContent,
@@ -32,8 +32,10 @@ type StudentAttendance = {
   status: AttendanceStatus;
 };
 
-export default function TakeAttendancePage({ params: { classId } }: { params: { classId: string } }) {
+export default function TakeAttendancePage() {
   const router = useRouter();
+  const params = useParams();
+  const classId = params.classId as string;
   const { toast } = useToast();
   const classInfo = CLASSES.find(c => c.id === classId);
 
